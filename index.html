@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Julieta ❤️</title>
+    <style>
+        :root {
+            --purple-heart: #a855f7;
+            --lantern-gold: rgba(255, 210, 100, 0.8);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0f0c29;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        .main-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+
+        .page {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        #starField {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+        }
+
+        .lantern {
+            position: absolute;
+            bottom: -60px;
+            background: var(--lantern-gold);
+            border-radius: 4px;
+            box-shadow: 0 0 20px 8px rgba(255, 170, 50, 0.6);
+            animation: rise 15s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
+        }
+
+        .heart-container {
+            z-index: 10;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .heart-container:active { transform: scale(0.9); }
+
+        .main-heart {
+            width: 160px;
+            fill: var(--purple-heart);
+            filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.9));
+            animation: pulse 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .message {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: floatAway 4s forwards ease-out;
+            z-index: 50;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        @keyframes floatAway {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            15% { opacity: 1; transform: translate(-50%, -120%) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3); }
+        }
+
+        .arrow-next {
+            position: absolute;
+            bottom: 50px;
+            font-size: 2.5rem;
+            cursor: pointer;
+            z-index: 100;
+            filter: drop-shadow(0 0 10px white);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .carta-bg {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            width: 85%;
+            max-width: 500px;
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            z-index: 10;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .carta-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            text-align: left;
+            white-space: pre-line;
+        }
+
+        .back-btn {
+            margin-top: 25px;
+            background: var(--purple-heart);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: #8b2cf5; }
+
+        .carta-bg::-webkit-scrollbar { width: 5px; }
+        .carta-bg::-webkit-scrollbar-thumb { background: var(--purple-heart); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="starField"></div>
+
+    <div class="main-container" id="mainContainer">
+        <section class="page">
+            <div class="heart-container" id="heart">
+                <svg class="main-heart" viewBox="0 0 32 32">
+                    <path d="M16 28.5L14.1 26.6C7.3 20.5 2.8 16.4 2.8 11.5 2.8 7.5 5.9 4.4 10 4.4c2.3 0 4.5 1.1 5.9 2.8 1.4-1.7 3.6-2.8 5.9-2.8 4.1 0 7.2 3.1 7.2 7.1 0 4.9-4.5 9-11.3 15.1L16 28.5z"/>
+                </svg>
+            </div>
+            <p style="z-index:10; margin-top:20px; opacity:0.8; font-style: italic;">Toca mi corazón, Julieta ✨</p>
+            <div class="arrow-next" onclick="nextPage()">⬇️</div>
+        </section>
+
+        <section class="page">
+            <div class="carta-bg">
+                <div class="carta-text">
+                    Mi vida sé que últimamente estás muy estresada o aveces sintiendo que no eres tú misma pero quiero que sepas que eres la persona más hermosa del mundo eres toda una tesa y muchas veces las cosas no salen de una pero sé que te van a salir por qué yo confío en ti y te ayudaré en todo lo posible para que esté feliz.
+
+                    También sé que es muy complicado el hecho de que estemos juntas pero no por eso me voy a rendir yo te amo mucho demasiado Julieta y estoy dispuesta a esperarte si es necesario y es chistoso por qué recuerdo la primera vez que te conocí con mi súper pensamiento de "Dios que belleza de mujer" y tu mirada de "te mataré" pues nunca pensé que ibas hacer la persona que más amo en todo el universo con la única que quiero estar y vivir muchas cosas lindas así esté tu gallina esa toda metida pero bueno...
+
+                    Tú eres a la única que le cantaría una y mil veces así me nerviosee, con la que quiero estar por el resto de mi vida pues tú eres la luz de mis días la melodía y musa de mi poesías y canciones la única que supera totalmente mi fanatismo por los carros motos y snoopy.
+
+                    Sé que lo repito mucho y nunca me cansaré de decírtelo: ti amo mutooooooo mi niña hermosa. ❤️
+                </div>
+                <center><button class="back-btn" onclick="prevPage()">Regresar al corazón</button></center>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const heart = document.getElementById('heart');
+        const container = document.getElementById('mainContainer');
+        const starField = document.getElementById('starField');
+
+        // NUEVAS FRASES PARA EL CORAZÓN
+        const frases = [
+            "Ti amo mutooooo ❤️",
+            "Eres mi tesa favorita ✨",
+            "Julieta, eres mi luz 🕯️",
+            "Más linda que cualquier carro o moto 🏍️",
+            "Eres mi Snoopy humana 🐶",
+            "¡Tú puedes con todo! 💪",
+            "No dejes de brillar, mi niña 🌟",
+            "Amo tu mirada de 'te mataré' 😍",
+            "Eres la mujer más hermosa del universo 🌌",
+            "Aquí estaré siempre para ti 🤗",
+            "Contigo hasta el fin del mundo 🌎",
+            "Mi musa favorita ✍️",
+            "Eres magia pura ✨",
+            "Te amo y más... 🎶",
+            "Eres mi hogar 🏠",
+            "Me traes nerviosa pero feliz 🥰",
+            "Julieta + Yo = Siempre 💖",
+            "¡Ánimo mi reina! 👑",
+            "La más tesa de todas 👏"
+        ];
+
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.backgroundColor = 'white';
+            star.style.opacity = Math.random();
+            starField.appendChild(star);
+        }
+
+        function createLantern() {
+            const lantern = document.createElement('div');
+            lantern.className = 'lantern';
+            const size = Math.random() * 15 + 15;
+            lantern.style.width = size + 'px';
+            lantern.style.height = (size * 1.3) + 'px';
+            lantern.style.left = Math.random() * 100 + 'vw';
+            starField.appendChild(lantern);
+            setTimeout(() => lantern.remove(), 15000);
+        }
+        setInterval(createLantern, 700);
+
+        heart.addEventListener('click', (e) => {
+            const msg = document.createElement('div');
+            msg.className = 'message';
+            msg.textContent = frases[Math.floor(Math.random() * frases.length)];
+            
+            // Posición
+            msg.style.left = e.clientX + 'px';
+            msg.style.top = e.clientY + 'px';
+            
+            // Animación aleatoria
+            const tx = (Math.random() - 0.5) * 400;
+            const ty = -250 - (Math.random() * 200);
+            msg.style.setProperty('--tx', `${tx}px`);
+            msg.style.setProperty('--ty', `${ty}px`);
+
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 4000);
